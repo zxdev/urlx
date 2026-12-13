@@ -1,0 +1,128 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grassclaw/markframe/main/spec.schema.json",
+  "extends": "../theme.json",
+  "attribution": false,
+  "divider": true,
+  "hero": {
+    "wordmark": "urlx",
+    "eyebrow": "ZXDEV  ·  PSL URL PARSER  ·  v1.0.9",
+    "headline": [
+      "Browser-aligned URL",
+      "and apex extraction."
+    ],
+    "headline_second_accent": "cyan",
+    "subtitle": "Standardize untrusted URLs into validated host, eTLD+1 apex, TLD kind, and IP/IDNA flags using Mozilla's Public Suffix List with 72h auto-refresh.",
+    "chips": [
+      { "label": "Go 1.24+", "accent": "cyan" },
+      { "label": "v1.0.9", "accent": "blue" },
+      { "label": "Mozilla PSL", "accent": "teal" },
+      { "label": "MIT", "accent": "violet" }
+    ],
+    "schematic": {
+      "title": "URL STANDARDIZER",
+      "left": { "title": "RAW URL", "sub": "untrusted" },
+      "center": { "title": "GRAMMAR", "sub1": "UTS-46 + PSL", "sub2": "inet_aton IP" },
+      "right": { "title": "PARTS", "sub": "eTLD+1" },
+      "status": "72h PSL refresh · custom lists",
+      "status_accent": "teal"
+    }
+  },
+  "nav": [
+    { "label": "Host Grammar", "url": "#host-grammar", "accent": "cyan" },
+    { "label": "Public Suffix", "url": "#public-suffix", "accent": "blue" },
+    { "label": "Example", "url": "#example", "accent": "teal" },
+    { "label": "Source (url.go)", "url": "url.go", "accent": "violet" }
+  ],
+  "cards": [
+    {
+      "eyebrow": "BROWSER GRAMMAR  ·  HARDENED",
+      "title": "Authority & IP Canonicalization",
+      "accent": "cyan",
+      "url": "#host-grammar",
+      "lines": "Handles backslash folding, last-@ userinfo, UTS-46 IDNA, inet_aton IPv4 forms, and rejects opaque schemes.",
+      "footer": "GRAMMAR.GO  ·  V1.0.9"
+    },
+    {
+      "eyebrow": "MOZILLA PSL  ·  72H REFRESH",
+      "title": "Apex (eTLD+1) & Custom Lists",
+      "accent": "teal",
+      "url": "#public-suffix",
+      "lines": "Separates registrable apex from public suffix (e.g. co.uk), merges custom suffix rules, and exposes Compare().",
+      "footer": "URL.GO  ·  PUBLICSUFFIX.ORG"
+    }
+  ],
+  "blocks": {
+    "urlx-pipeline": {
+      "type": "diagram",
+      "variant": "schematic",
+      "title": "URLX.PARSE(&URL) STANDARDIZATION PIPELINE",
+      "meta": "BROWSER AUTHORITY GRAMMAR · MOZILLA PSL",
+      "caption": "FIG 1 — RAW URL THROUGH GRAMMAR EXTRACTION, UTS-46 / INET_ATON NORMALIZATION, AND PUBLIC SUFFIX APEX LOOKUP",
+      "nodes": [
+        {
+          "title": "RAW URL",
+          "sub1": "u.Parse(&url)",
+          "sub2": "toggle flags",
+          "accent": "cyan",
+          "arrow_label": "SPLIT"
+        },
+        {
+          "title": "GRAMMAR",
+          "sub1": "last-@ · \\ -> /",
+          "sub2": "web schemes",
+          "accent": "blue",
+          "highlight": true,
+          "arrow_label": "MAP"
+        },
+        {
+          "title": "IP / IDNA",
+          "sub1": "inet_aton IPv4",
+          "sub2": "UTS-46 / IPv6",
+          "accent": "violet",
+          "arrow_label": "PSL"
+        },
+        {
+          "title": "RESULT",
+          "sub1": "Host · Apex · TLD",
+          "sub2": "IP · IDNA · Cmp",
+          "accent": "teal"
+        }
+      ],
+      "status": "rejects opaque schemes, host delimiters & controls · 72h PSL + custom suffix list",
+      "status_accent": "teal"
+    },
+    "sec-grammar": {
+      "type": "section",
+      "variant": "monograph",
+      "level": 2,
+      "anchor": "host-grammar",
+      "index": "01",
+      "eyebrow": "AUTHORITY PARSING",
+      "title": "Browser-Aligned Host Grammar",
+      "meta": "GRAMMAR.GO · UTS-46 · INET_ATON",
+      "accent": "cyan"
+    },
+    "sec-psl": {
+      "type": "section",
+      "variant": "monograph",
+      "level": 2,
+      "anchor": "public-suffix",
+      "index": "02",
+      "eyebrow": "MOZILLA PUBLIC SUFFIX LIST",
+      "title": "Public Suffix & Apex",
+      "meta": "72H REFRESH + CUSTOM LIST",
+      "accent": "blue"
+    },
+    "sec-example": {
+      "type": "section",
+      "variant": "monograph",
+      "level": 2,
+      "anchor": "example",
+      "index": "03",
+      "eyebrow": "GO USAGE",
+      "title": "Example",
+      "meta": "URLX.NEWURL()",
+      "accent": "teal"
+    }
+  }
+}
